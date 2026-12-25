@@ -87,11 +87,17 @@ export default function TasksScreen({ navigation, route, appState, actions }) {
   };
 
   const confirmDelete = (item) => {
-    Alert.alert('Xóa công việc', `Xóa "${item.title}"?`, [
-      { text: 'Hủy', style: 'cancel' },
-      { text: 'Xóa', style: 'destructive', onPress: () => actions.deleteTodo(item.id) },
-    ]);
-  };
+  if (Platform.OS === 'web') {
+    const ok = window.confirm(`Xóa "${item.title}"?`);
+    if (ok) actions.deleteTodo(item.id);
+    return;
+  }
+
+  Alert.alert('Xóa công việc', `Xóa "${item.title}"?`, [
+    { text: 'Hủy', style: 'cancel' },
+    { text: 'Xóa', style: 'destructive', onPress: () => actions.deleteTodo(item.id) },
+  ]);
+};
 
   return (
     <View style={styles.container}>
