@@ -86,19 +86,6 @@ export default function TasksScreen({ navigation, route, appState, actions }) {
     setModalVisible(false);
   };
 
-  const confirmDelete = (item) => {
-  if (Platform.OS === 'web') {
-    const ok = window.confirm(`Xóa "${item.title}"?`);
-    if (ok) actions.deleteTodo(item.id);
-    return;
-  }
-
-  Alert.alert('Xóa công việc', `Xóa "${item.title}"?`, [
-    { text: 'Hủy', style: 'cancel' },
-    { text: 'Xóa', style: 'destructive', onPress: () => actions.deleteTodo(item.id) },
-  ]);
-};
-
   return (
     <View style={styles.container}>
       <View style={styles.searchBox}>
@@ -131,7 +118,6 @@ export default function TasksScreen({ navigation, route, appState, actions }) {
             folder={folderMap[item.folderId]}
             onToggle={() => actions.toggleTodo(item.id)}
             onPress={() => navigation.navigate('TaskDetail', { todoId: item.id })}
-            onDelete={() => confirmDelete(item)}
           />
         )}
         ListEmptyComponent={
